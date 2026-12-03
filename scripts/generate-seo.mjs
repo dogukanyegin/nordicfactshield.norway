@@ -7,23 +7,19 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { detectLanguage, previewText } from "../archive.ts";
+import { CSV_SHA256, parseArchiveCsv, assertArchiveCounts } from "../archive-csv.ts";
 
 const origin = "https://nordicfactshieldnorway.se";
 const read = file => readFile(file, "utf8");
 const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const json = value => JSON.stringify(value).replace(/</g,"\\u003c");
-const manifest = JSON.parse(await read("public/data/manifest.json"));
-const rows = [];
-const seenParts = new Set();
-for (const part of manifest.parts) {
-  if (!/^data\/archive-\d{2,4}\.json$/.test(part.path) || seenParts.has(part.path)) throw Error("Invalid part");
-  seenParts.add(part.path);
-  const data = JSON.parse(await read("public/" + part.path));
-  if (!Array.isArray(data) || data.length !== part.count) throw Error("Incomplete part");
-  rows.push(...data);
-}
-const hash = createHash("sha256").update(JSON.stringify(rows)+"\n").digest("hex");
-if (manifest.version !== 1 || manifest.count !== rows.length || hash !== manifest.sha256) throw Error("Archive integrity mismatch");
+const raw = await readFile("public/data/factshield_rows.csv");
+const hash = createHash("sha256").update(raw).digest("hex");
+if (hash !== CSV_SHA256) throw Error("Original CSV integrity mismatch");
+const rows = parseArchiveCsv(new TextDecoder("utf-8",{fatal:true}).decode(raw));
+assertArchiveCounts(rows);
+const semanticHash = createHash("sha256").update(JSON.stringify(rows)+"\n").digest("hex");
+if (semanticHash !== "c243724e388141c49b1fc4d8152218902bf8059a8cacdee57a4bcd1ac7d38208") throw Error("CSV records differ from verified archive");
 const ids = new Set();
 for (const row of rows) {
   if (!Number.isSafeInteger(row.id) || row.id < 0 || ids.has(row.id) || typeof row.title !== "string" ||

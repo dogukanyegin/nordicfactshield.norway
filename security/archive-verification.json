@@ -14,5 +14,8 @@
     "content": 0,
     "date": 260,
     "files": 2
-  }
+  },
+  "runtime_source": "public/data/factshield_rows.csv",
+  "runtime_csv_sha256": "2d19dbb78c16af50565c540122158d90ad22a688dc2da7cfd91ea398e5e2856d",
+  "original_csv_byte_identity": true
 }
