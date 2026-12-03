@@ -2,13 +2,15 @@ name: Deploy to GitHub Pages
 
 on:
   push:
+    branches: [ main, migration/static-archive-seo ]
+  pull_request:
     branches: [ main ]
 
 permissions:
   contents: read
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,6 +42,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write

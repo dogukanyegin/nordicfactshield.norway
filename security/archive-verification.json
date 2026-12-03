@@ -1,0 +1,21 @@
+{
+  "records": 476,
+  "evidence_references": 3368,
+  "sql_csv_field_differences": 0,
+  "source_sha256": {
+    "factshield_rows.sql": "88a6096fa2559294bef24c77264c95ef88b68341728d7e3e23c79f76114b08a5",
+    "factshield_rows.csv": "2d19dbb78c16af50565c540122158d90ad22a688dc2da7cfd91ea398e5e2856d"
+  },
+  "archive_sha256": "c243724e388141c49b1fc4d8152218902bf8059a8cacdee57a4bcd1ac7d38208",
+  "null_counts": {
+    "id": 0,
+    "title": 0,
+    "author": 4,
+    "content": 0,
+    "date": 260,
+    "files": 2
+  },
+  "runtime_source": "public/data/factshield_rows.csv",
+  "runtime_csv_sha256": "2d19dbb78c16af50565c540122158d90ad22a688dc2da7cfd91ea398e5e2856d",
+  "original_csv_byte_identity": true
+}

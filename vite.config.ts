@@ -11,7 +11,6 @@ export default defineConfig({
         manualChunks: {
           react: ["react", "react-dom"],
           markdown: ["react-markdown", "remark-gfm"],
-          supabase: ["@supabase/supabase-js"],
         },
       },
     },

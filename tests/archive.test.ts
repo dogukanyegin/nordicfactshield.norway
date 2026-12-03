@@ -41,3 +41,11 @@ test("input validation rejects malformed responses and duplicate ids, not text p
   assert.equal(formatDate("invalid"), "Date not provided");
   assert.equal(formatDate(""), "Date not provided");
 });
+
+import { parseArchiveCsv } from "../archive-csv.ts";
+test("CSV preserves multiline content, quotes, commas, null metadata and file names", () => {
+  const rows=parseArchiveCsv('id,title,author,content,date,files\r\n6,"A, B",,"one\n""two""",,"[""evidence.pdf""]"\r\n7,T,Author,Body,,');
+  assert.deepEqual(rows,[{id:6,title:"A, B",author:null,content:'one\n"two"',date:null,files:["evidence.pdf"]},{id:7,title:"T",author:"Author",content:"Body",date:null,files:null}]);
+  assert.throws(()=>parseArchiveCsv('id,title,author,content,date,files\n6,"broken'));
+  assert.throws(()=>parseArchiveCsv('id,title,author,content,date,files\n6,t,a,c,,\n6,t,a,c,,'));
+});
