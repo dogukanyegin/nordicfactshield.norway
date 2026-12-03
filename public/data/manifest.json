@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "count": 476,
+  "parts": [
+    {
+      "path": "data/archive-01.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-02.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-03.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-04.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-05.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-06.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-07.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-08.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-09.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-10.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-11.json",
+      "count": 40
+    },
+    {
+      "path": "data/archive-12.json",
+      "count": 36
+    }
+  ],
+  "sha256": "c243724e388141c49b1fc4d8152218902bf8059a8cacdee57a4bcd1ac7d38208"
+}

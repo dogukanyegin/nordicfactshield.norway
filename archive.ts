@@ -87,7 +87,7 @@ export function validatePosts(data: unknown): Post[] {
     ids.add(Number(row.id));
     return {
       id: Number(row.id), title: row.title, content: row.content,
-      author: typeof row.author === "string" ? row.author : "NorthByte Analyst",
+      author: typeof row.author === "string" ? row.author : "Author not provided",
       date: typeof row.date === "string" ? row.date : "",
       files: Array.isArray(row.files) ? row.files.filter((file: unknown) => typeof file === "string") : [],
     };
